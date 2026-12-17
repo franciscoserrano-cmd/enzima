@@ -89,9 +89,9 @@ section{
 
 .hr-main{
     left: 0;
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
     position: relative;
     height: 0.5px;
     border: none;
