@@ -3,6 +3,12 @@ const introVideo = document.querySelector('.video-index video');
 if (introVideo) {
   introVideo.autoplay = true;
   introVideo.loop = true;
+  introVideo.playsInline = true;
+  introVideo.setAttribute('autoplay', '');
+  introVideo.setAttribute('loop', '');
+  introVideo.setAttribute('muted', '');
+  introVideo.setAttribute('playsinline', '');
+  introVideo.setAttribute('webkit-playsinline', '');
   introVideo.defaultMuted = true;
   introVideo.muted = true;
 
@@ -15,7 +21,7 @@ if (introVideo) {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
   };
   const startIntroVideo = () => {
-    if (!introVideo.paused || playRequestInFlight) return;
+    if (!introVideo.paused || playRequestInFlight || introVideo.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
 
     playRequestInFlight = true;
     const playback = introVideo.play();
@@ -31,7 +37,6 @@ if (introVideo) {
     if (document.visibilityState === 'visible') startIntroVideo();
   };
 
-  startIntroVideo();
   introVideo.addEventListener('loadeddata', startIntroVideo);
   introVideo.addEventListener('canplay', startIntroVideo);
   introVideo.addEventListener('playing', removePlaybackRetries, { once: true });
@@ -39,6 +44,7 @@ if (introVideo) {
     document.addEventListener(eventName, startIntroVideo, { passive: true });
   });
   document.addEventListener('visibilitychange', handleVisibilityChange);
+  if (introVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) startIntroVideo();
 }
 
 window.onscroll = function () {

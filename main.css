@@ -461,3 +461,39 @@ video{
   color: #dbeff0;
   flex: 1 1 auto;
 }
+.productions-modal .modal-video-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: #970101;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.productions-modal .modal-video-link[hidden]{
+  display: none;
+}
+.productions-modal .modal-video-link:hover{
+  background: #bd1111;
+  transform: translateY(-1px);
+}
+.productions-modal .modal-video-link:focus-visible{
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 700px){
+  .productions-modal .productions-modal-inner{
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .productions-modal .modal-media img{
+    max-width: 100%;
+    max-height: 45vh;
+    object-fit: contain;
+  }
+}

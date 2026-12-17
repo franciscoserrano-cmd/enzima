@@ -47,9 +47,22 @@
     meta.className = 'production-meta';
     const h3 = document.createElement('h3');
     h3.textContent = p.title + ' (' + p.year + ')';
-   
 
     meta.appendChild(h3);
+    if (p.video) {
+      const videoLink = document.createElement('a');
+      videoLink.className = 'production-video-link';
+      videoLink.href = p.video;
+      videoLink.target = '_blank';
+      videoLink.rel = 'noopener noreferrer';
+      videoLink.setAttribute('aria-label', `Ver video: ${p.title}`);
+
+      videoLink.textContent = '▶ Ver video';
+      videoLink.addEventListener('click', (event) => event.stopPropagation());
+
+      meta.appendChild(videoLink);
+    }
+
     div.appendChild(span);
     div.appendChild(meta);
 
@@ -112,6 +125,7 @@
         <div class="modal-info">
           <h2 class="modal-title"></h2>
           <p class="modal-desc"></p>
+          <a class="modal-video-link" target="_blank" rel="noopener noreferrer" hidden></a>
         </div>
       </div>
     `;
@@ -122,6 +136,7 @@
   const modalImg = modalEl.querySelector('.modal-media img');
   const modalTitle = modalEl.querySelector('.modal-title');
   const modalDesc = modalEl.querySelector('.modal-desc');
+  const modalVideoLink = modalEl.querySelector('.modal-video-link');
   const modalClose = modalEl.querySelector('.modal-close');
 
   function openModal(p){
@@ -129,6 +144,15 @@
     modalImg.alt = p.title;
     modalTitle.textContent = p.title + ' — ' + p.year;
     modalDesc.textContent = p.description || '';
+    modalVideoLink.hidden = !p.video;
+    if (p.video) {
+      modalVideoLink.href = p.video;
+      modalVideoLink.textContent = '▶ Ver video';
+      modalVideoLink.setAttribute('aria-label', `Ver video: ${p.title}`);
+    } else {
+      modalVideoLink.removeAttribute('href');
+      modalVideoLink.removeAttribute('aria-label');
+    }
     modalEl.style.display = 'flex';
     document.body.style.overflow = 'hidden';
   }
